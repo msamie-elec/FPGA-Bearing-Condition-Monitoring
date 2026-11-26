@@ -1,0 +1,15 @@
+{
+  "source": "msamie-elec/FPGA-Configurable-Neural-Accelerator",
+  "commit": "5993ee2850ccd32baf4241e7727ce048cf243193",
+  "files": {
+    "ip/neural_accelerator/rtl/npu_accelerator_ip.sv": "bacf794ae6121477ae0ca4d47293f33865584bb5",
+    "ip/neural_accelerator/rtl/npu_scalable_core.sv": "d9b9ab4d470ffa72617e965c169f28b0ef5664a4",
+    "ip/neural_accelerator/rtl/npu_weight_bank.sv": "d2454073d5aab9098e6889013ba9df990f8a2a3c",
+    "ip/neural_accelerator/tb/tb_npu_accelerator_ip.sv": "a50e0a531f9d3644472b0e2318446f674af5d9bf",
+    "ip/neural_accelerator/tb/tb_npu_corner_cases.sv": "7ec617f5ad9c1c93f86c5ab587416feeca40887d",
+    "ip/neural_accelerator/host/reference_scalable.py": "82bd0752e036c1fdb40689f4fc57e53a02006774",
+    "ip/neural_accelerator/vivado/package_npu_ip.tcl": "40c7e0cf85dc853b1ae4c603fb111dcbb28067a1",
+    "ip/neural_accelerator/docs/IP_INTEGRATION.md": "ec8b1526f4d4fca3a4fcdfca1e90d84c722f5f0d",
+    "ip/neural_accelerator/docs/BEARING_DEPLOYMENT_HANDOFF.md": "bbd2b30dc89c004587b581806bdf4984a96b3a3b"
+  }
+}
