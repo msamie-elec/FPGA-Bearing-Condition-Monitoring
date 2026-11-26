@@ -2,7 +2,7 @@
 
 **Healthy-versus-damaged rolling bearing classification using measured vibration and motor-current signals, INT8 neural-network inference, and an Arty A7 FPGA deployment interface.**
 
-This is a standalone **industrial condition-monitoring application**, separate from the generic [FPGA Configurable Neural Accelerator](https://github.com/msamie-elec/FPGA-Configurable-Neural-Accelerator). This repository holds the signal-processing, model-training, evaluation and application GUI. It does not duplicate the accelerator's RTL/Vivado design.
+This is a standalone **industrial condition-monitoring application**, separate from the generic [FPGA Configurable Neural Accelerator](https://github.com/msamie-elec/FPGA-Configurable-Neural-Accelerator). This repository holds the signal-processing, model-training, evaluation and application GUI. It includes a pinned, unchanged copy of the reusable accelerator IP under ip/neural_accelerator; all new AXI integration belongs here.
 
 ## Status and accuracy claims
 
@@ -42,6 +42,10 @@ py -m bearing.gui
 **Important:** `bearing/convert_mat.py` has not yet been checked against original Paderborn MAT files. It rejects unexpected structures; verify signal names/units with one source file before processing a large dataset.
 
 See [documentation](docs/BEARING_APPLICATION.md) for the validation and experimental protocol.
+
+## Virtual bearing and HIL
+
+A deterministic synthetic vibration/current generator is available in bearing/simulator.py for engineering stimulus. It is not calibrated or used as evidence of diagnostic accuracy. See [HIL plan](docs/HIL_PLAN.md) for the three GUI modes and laptop/FPGA partition. GUI integration and AXI wrappers are pending.
 
 ## Separation of concerns
 
