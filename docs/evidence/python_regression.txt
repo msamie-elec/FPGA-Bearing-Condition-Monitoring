@@ -1,0 +1,42 @@
+test_bank (test_advanced_features.Advanced.test_bank) ... ok
+test_zero (test_advanced_features.Advanced.test_zero) ... ok
+test_compare (test_axi_application.ApplicationTest.test_compare) ... ok
+test_program (test_axi_application.ApplicationTest.test_program) ... ok
+test_24_inputs (test_axi_application.DynamicTest.test_24_inputs) ... ok
+test_all_modes_have_reproducible_signals_and_explicit_provenance (test_bearing_analysis.BearingAnalysisTests.test_all_modes_have_reproducible_signals_and_explicit_provenance) ... ok
+test_all_zero_severity_modes_equal_healthy (test_bearing_analysis.BearingAnalysisTests.test_all_zero_severity_modes_equal_healthy) ... ok
+test_invalid_parameters_and_misaligned_data_rejected (test_bearing_analysis.BearingAnalysisTests.test_invalid_parameters_and_misaligned_data_rejected) ... ok
+test_load_scales_both_noise_free_signals (test_bearing_analysis.BearingAnalysisTests.test_load_scales_both_noise_free_signals) ... ok
+test_noise_seed_changes_noise_not_time (test_bearing_analysis.BearingAnalysisTests.test_noise_seed_changes_noise_not_time) ... ok
+test_rotational_frequencies_scale_with_speed (test_bearing_analysis.BearingAnalysisTests.test_rotational_frequencies_scale_with_speed) ... ok
+test_sine_frequency_and_amplitude (test_bearing_analysis.BearingAnalysisTests.test_sine_frequency_and_amplitude) ... ok
+test_bad_reply (test_bearing_axi_serial.TransportTest.test_bad_reply) ... ok
+test_infer (test_bearing_axi_serial.TransportTest.test_infer) ... ok
+test_request (test_bearing_axi_serial.TransportTest.test_request) ... ok
+test_constant_and_spectral_band (test_bearing_features.BearingFeatureTests.test_constant_and_spectral_band) ... ok
+test_invalid_inputs (test_bearing_features.BearingFeatureTests.test_invalid_inputs) ... ok
+test_zero_window (test_bearing_features.BearingFeatureTests.test_zero_window) ... ok
+test_channel_selection_alignment_and_export (test_bearing_mat.MatConverterTests.test_channel_selection_alignment_and_export) ... ok
+test_missing_channel_rejected (test_bearing_mat.MatConverterTests.test_missing_channel_rejected) ... ok
+test_official_32_bearing_manifest (test_bearing_mat.MatConverterTests.test_official_32_bearing_manifest) ... ok
+test_mismatch_and_nonmonotonic_axis_rejected (test_bearing_measured.MeasuredReaderTests.test_mismatch_and_nonmonotonic_axis_rejected) ... ok
+test_replay_bounds (test_bearing_measured.MeasuredReaderTests.test_replay_bounds) ... ok
+test_shared_axis_and_explicit_units_provenance (test_bearing_measured.MeasuredReaderTests.test_shared_axis_and_explicit_units_provenance) ... ok
+test_frequencies (test_bearing_simulator.SimulatorTests.test_frequencies) ... ok
+test_invalid (test_bearing_simulator.SimulatorTests.test_invalid) ... ok
+test_reproducible_and_features (test_bearing_simulator.SimulatorTests.test_reproducible_and_features) ... ok
+test_zero_severity (test_bearing_simulator.SimulatorTests.test_zero_severity) ... ok
+test_fixed_point_signed_and_argmax (test_bearing_training.BearingModelPipelineTests.test_fixed_point_signed_and_argmax) ... ok
+test_group_split_and_train_export_round_trip (test_bearing_training.BearingModelPipelineTests.test_group_split_and_train_export_round_trip) ... ok
+test_nonuniform_axis_matches_replay (test_measured_feature_export.ExportTest.test_nonuniform_axis_matches_replay) ... ok
+test_dynamic_model (test_optimise.OptimiseTest.test_dynamic_model) ... ok
+test_integer_parity (test_optimise.OptimiseTest.test_integer_parity) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.296s
+
+OK
+Held-out bearing-level test: {'samples': 32, 'confusion_matrix_rows_actual_0_1': [[16, 0], [0, 16]], 'accuracy': 1.0, 'balanced_accuracy': 1.0, 'damaged_recall': 1.0, 'false_alarm_rate': 0.0, 'f1_damaged': 1.0}
+Trained model exported: /tmp/tmp5wzjl1_x/export/bearing_model.json
+Measured test examples exported: /tmp/tmp5wzjl1_x/export/held_out_examples.csv
+Model status: held_out_acceptance_passed

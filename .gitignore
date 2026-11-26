@@ -2,8 +2,9 @@ build/
 data/
 __pycache__/
 *.pyc
-*.mat
 *.log
 *.jou
 *.str
+*.pb
+.Xil/
 .vscode/

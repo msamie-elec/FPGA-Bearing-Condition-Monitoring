@@ -1,0 +1,13 @@
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal toolchain_smoke.sv
+prep -top toolchain_smoke
+
+[files]
+formal/toolchain_smoke.sv
