@@ -1,0 +1,8 @@
+# Bearing FPGA engineering rules
+Only modify this repository. Project 3 is frozen upstream. Never modify imported ip/neural_accelerator or its manifest without explicit owner approval. Do not weaken tests, constraints or acceptance criteria to obtain a pass.
+Run python scripts/check_ip.py and bash scripts/test_ip.sh before integration changes. Run existing bearing tests with python -m unittest discover -s tests. Report exact commands, exit codes, skipped tests and blockers. Never claim hardware or formal verification without executed evidence.
+Use one authoritative source per module. Keep new RTL under rtl/axi, rtl/integration and rtl/top. Keep existing bearing GUI and host code in their current locations. Generated files belong in ignored build/.
+Define interface contracts before RTL. AXI-Lite AW and W are independent; honor WSTRB, response stability and reset. AXI-Stream payload and valid remain stable while stalled; verify framing, ordering, reset and backpressure. Prevent model writes during inference and arbitrate control/stream starts. Do not infer before complete model programming. Preserve signed INT8 logits, tie behavior and feature ordering.
+Use independent scoreboards and reproducible random seeds. Check setup, hold, unconstrained paths, DRC and CDC where applicable; target 100 MHz on Arty A7-35T, not a claimed result.
+Real data: validate sampling and labels, split by bearing ID, fit scaling only on training data; report held-out quantized accuracy, recall and false alarms separately from FPGA parity. Respect dataset licensing; do not redistribute raw recordings.
+See docs/AGENT_WORKFLOW.md for roles and gates. Owner approves physical programming and release. No untrusted PR code on personal self-hosted runners.
