@@ -1,0 +1,23 @@
+PASS workspace
+PASS model upload and inference [8, 4, 2] [0, 1]
+PASS model upload and inference [8, 8, 2] [0, -7]
+PASS model upload and inference [16, 8, 2] [0, -35]
+PASS model upload and inference [24, 16, 8, 2] [0, -5]
+PASS model upload and inference [8, 4, 2] [0, 1]
+PASS reset preserves archived experiments
+PASS practical navigation
+PASS guide content 1
+PASS guide content 2
+PASS guide content 3
+PASS guide content 4
+PASS guide content 5
+PASS guide content 6
+PASS performance metadata and archived selection
+PASS dashboard navigation SIM / IMP verification
+PASS dashboard navigation Diagnostic performance
+PASS dashboard navigation Latency & throughput
+PASS dashboard navigation Quantisation analysis
+PASS dashboard navigation FPGA implementation
+PASS dashboard navigation Batch experiments
+PASS dashboard navigation Engineering report
+PASS dashboard navigation Metric reference guide

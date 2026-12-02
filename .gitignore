@@ -1,9 +1,50 @@
 build/
-data/
+data/*
 __pycache__/
 *.pyc
-*.mat
 *.log
 *.jou
 *.str
+*.pb
+.Xil/
 .vscode/
+
+# Third-party reference, local review only
+bearing/qt_assets/motor_reference_local.png
+
+# Local validation output
+engineering_reports/
+.pytest_cache/
+# Required model fixture (do not ignore its parent directories)
+!build/
+build/*
+!build/bearing/
+build/bearing/*
+!build/bearing/topology_search/
+build/bearing/topology_search/*
+!build/bearing/topology_search/bearing_model.json
+
+# Release hygiene: downloaded dataset and local binary or installation artifacts
+*.mat
+*.bit
+*.dcp
+*.xpr
+*.wdb
+*.saif
+*.vcd
+*.venv/
+venv/
+NiceGUI_Linux*/
+# Locally supplied visual reference with unconfirmed redistribution rights
+bearing/qt_assets/motor_reference_local.png
+
+# Committed evidence logs only; all other *.log files remain ignored
+!docs/evidence/**/*.log
+
+# User-provided recordings, never published with the project
+data/*
+bearing_dataset/
+**/bearing_dataset/
+*.csv.tmp
+
+!data/README.md

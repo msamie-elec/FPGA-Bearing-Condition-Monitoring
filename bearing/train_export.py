@@ -19,15 +19,16 @@ from .features import FEATURE_NAMES
 
 SIZES=(16,8,2)
 INPUT_GAIN=20.0
+CANDIDATES=((4,), (8,), (16,), (8,8), (16,8), (32,16), (32,16,8))
 
 
-def read_features(path: Path):
+def read_features(path: Path, names=FEATURE_NAMES):
     with path.open(newline="",encoding="utf-8-sig") as f:
         records=list(csv.DictReader(f))
-    required={"bearing_id","class_id","source_file","window_start_sample",*FEATURE_NAMES}
+    required={"bearing_id","class_id","source_file","window_start_sample",*names}
     if not records or not required <= set(records[0]):
         raise ValueError("Missing real-source metadata, labels or one of the eight features")
-    x=np.asarray([[float(r[k]) for k in FEATURE_NAMES] for r in records],dtype=np.float64)
+    x=np.asarray([[float(r[k]) for k in names] for r in records],dtype=np.float64)
     y=np.asarray([int(r["class_id"]) for r in records],dtype=int)
     groups=np.asarray([r["bearing_id"].strip().upper() for r in records])
     if not np.all(np.isfinite(x)) or not set(y).issubset({0,1}):
@@ -82,6 +83,8 @@ def fixed_infer(features,weights,biases,shift):
         out=[]
         for w,b in zip(wmat,bs):
             total=int(b)+sum(int(a)*int(ww) for a,ww in zip(activations,w))
+            # The protected RTL adds into signed 32-bit registers before shifting.
+            total=((total + (1 << 31)) & 0xffffffff) - (1 << 31)
             value=max(-128,min(127,total >> shift))
             if layer<len(weights)-1:
                 value=max(0,value)
@@ -100,8 +103,8 @@ def export_integer(model,xq_calibration,shift):
     Output channel 0 is constant 0 and channel 1 is binary decision logit.
     Quantized activation scales are chosen using TRAIN-ONLY examples.
     """
-    if tuple(model.hidden_layer_sizes)!=(16,8):
-        raise ValueError("Expected 8→16→8→2 hardware topology")
+    if not 1 <= len(model.hidden_layer_sizes) <= 3 or any(not 1 <= n <= 32 for n in model.hidden_layer_sizes):
+        raise ValueError("Unsupported hidden topology")
     a=np.asarray(xq_calibration,dtype=np.float64)
     scales=[1.0]
     matrices=[];biases=[]
@@ -145,32 +148,36 @@ def stats(y_true,pred):
     }
 
 
-def train(path:Path,out:Path,seed:int=20261125):
+def train(path:Path,out:Path,seed:int=20261125, architectures=((16,8),)):
     rows,x,y,groups=read_features(path)
     train_ids,val_ids,test_ids=split_groups(y,groups,seed)
     center,scale=calibration(x[train_ids])
     xq=encode_features(x,center,scale)
     best=None
     trials=[]
-    for shift in (4,5,6):
+    for hidden in architectures:
+        widths=(8,*hidden,2)
+        macs=sum(a*b for a,b in zip(widths,widths[1:]))
         for alpha in (0.0001,0.01):
-            model=MLPClassifier(hidden_layer_sizes=(16,8),activation="relu",
+            model=MLPClassifier(hidden_layer_sizes=hidden,activation="relu",
                 solver="lbfgs",alpha=alpha,random_state=seed,max_iter=500)
             model.fit(xq[train_ids],y[train_ids])
-            wi,bi,acts=export_integer(model,xq[train_ids],shift)
-            pred=fixed_predict(xq[val_ids],wi,bi,shift)
-            measured=stats(y[val_ids],pred)
-            trials.append({"shift":shift,"alpha":alpha,"validation":measured})
-            key=(measured["f1_damaged"],measured["balanced_accuracy"])
-            if best is None or key>best[0]:
-                best=(key,shift,alpha,wi,bi,acts)
-    _,shift,alpha,wi,bi,acts=best
+            for shift in (4,5,6):
+                wi,bi,acts=export_integer(model,xq[train_ids],shift)
+                pred=fixed_predict(xq[val_ids],wi,bi,shift)
+                measured=stats(y[val_ids],pred)
+                acceptable=(measured["balanced_accuracy"]>=0.75 and measured["damaged_recall"]>=0.75 and measured["false_alarm_rate"]<=0.25)
+                trials.append({"layer_sizes":list(widths[1:]),"macs":macs,"shift":shift,"alpha":alpha,"validation":measured,"validation_accepted":acceptable})
+                key=(acceptable,-macs if acceptable else measured["balanced_accuracy"],measured["f1_damaged"],measured["balanced_accuracy"],-macs)
+                if best is None or key>best[0]:
+                    best=(key,shift,alpha,wi,bi,acts,widths[1:])
+    _,shift,alpha,wi,bi,acts,sizes=best
     # Evaluate test set ONCE after selecting quantized model from validation.
     test_pred=fixed_predict(xq[test_ids],wi,bi,shift)
     val_pred=fixed_predict(xq[val_ids],wi,bi,shift)
     test_stats=stats(y[test_ids],test_pred)
     val_stats=stats(y[val_ids],val_pred)
-    eligible=(test_stats["balanced_accuracy"]>=0.75 and
+    eligible=(best[0][0] and test_stats["balanced_accuracy"]>=0.75 and
               test_stats["damaged_recall"]>=0.75 and
               test_stats["false_alarm_rate"]<=0.25)
     result={
@@ -180,7 +187,7 @@ def train(path:Path,out:Path,seed:int=20261125):
         "dataset_provenance":"User-supplied Paderborn measured feature table; verify source and licence.",
         "feature_names":list(FEATURE_NAMES),
         "classes":["Healthy bearing","Damaged bearing"],
-        "input_size":8,"layer_sizes":list(SIZES),"shift":shift,
+        "input_size":8,"layer_sizes":list(sizes),"shift":shift,
         "feature_center":center.tolist(),"feature_scale":scale.tolist(),
         "input_gain":INPUT_GAIN,
         "weights":wi,"biases":bi,
@@ -217,8 +224,9 @@ def main():
     p.add_argument("--features",type=Path,required=True)
     p.add_argument("--output",type=Path,default=Path("build/bearing/trained"))
     p.add_argument("--seed",type=int,default=20261125)
+    p.add_argument("--search-topology",action="store_true",help="Evaluate seven architectures; nonbaseline exports are not yet supported by the bearing AXI deployment path")
     args=p.parse_args()
-    train(args.features,args.output,args.seed)
+    train(args.features,args.output,args.seed,CANDIDATES if args.search_topology else ((16,8),))
 
 
 if __name__=="__main__":

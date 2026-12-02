@@ -1,0 +1,9 @@
+.......................................s.......
+----------------------------------------------------------------------
+Ran 47 tests in 0.382s
+
+OK (skipped=1)
+Held-out bearing-level test: {'samples': 32, 'confusion_matrix_rows_actual_0_1': [[16, 0], [0, 16]], 'accuracy': 1.0, 'balanced_accuracy': 1.0, 'damaged_recall': 1.0, 'false_alarm_rate': 0.0, 'f1_damaged': 1.0}
+Trained model exported: /tmp/tmp3ded6jbt/export/bearing_model.json
+Measured test examples exported: /tmp/tmp3ded6jbt/export/held_out_examples.csv
+Model status: held_out_acceptance_passed

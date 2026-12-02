@@ -1,0 +1,17 @@
+SKIP Connect physical FPGA Python-only mode
+PASS Model 1: topology_search 
+PASS Model 2: fbcm4_8 
+PASS Model 3: fbcm4_16 
+PASS Model 4: fbcm4_24 
+PASS Model 5: topology_search 
+PASS Virtual healthy 
+PASS Virtual outer 
+PASS Virtual inner 
+PASS Virtual ball 
+PASS Virtual cage 
+PASS Recorded class 0 
+PASS Recorded class 1 
+PASS Run pause step reset 
+PASS GUI export ZIP 
+PASS Guide and performance navigation 
+{"PASS": 15, "FAIL": 0, "SKIP": 1} engineering_reports/system_20261201_232101_542613

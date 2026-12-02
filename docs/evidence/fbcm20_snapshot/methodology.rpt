@@ -1,0 +1,82 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
+| Date         : Fri Nov 27 15:31:53 2026
+| Host         : [host redacted] running 64-bit major release  (build 9200)
+| Command      : report_methodology -file build/signoff/methodology.rpt
+| Design       : bearing_top
+| Device       : xc7a35ticsg324-1L
+| Speed File   : -1L
+| Design State : Fully Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: impl_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 7
++-----------+----------+-------------------------------+--------+
+| Rule      | Severity | Description                   | Checks |
++-----------+----------+-------------------------------+--------+
+| TIMING-18 | Warning  | Missing input or output delay | 6      |
+| RTGT-1    | Advisory | RAM retargeting possibility   | 1      |
++-----------+----------+-------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+TIMING-18#1 Warning
+Missing input or output delay  
+An input delay is missing on resetn relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#2 Warning
+Missing input or output delay  
+An input delay is missing on rx relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#3 Warning
+Missing input or output delay  
+An output delay is missing on led[0] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#4 Warning
+Missing input or output delay  
+An output delay is missing on led[1] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#5 Warning
+Missing input or output delay  
+An output delay is missing on led[2] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#6 Warning
+Missing input or output delay  
+An output delay is missing on tx relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+RTGT-1#1 Advisory
+RAM retargeting possibility  
+Identified 12 RAM32X1D primitives that could be retargeted to RAM32M. Retargeting will save approximately 4 memory LUTs and improve routability. These can usually be achieved using synthesis inference or XPMs. The memories are npu/npu/u_core/activation_b_reg_r1_0_31_6_7,
+npu/npu/u_core/activation_b_reg_r1_0_31_6_7__0,
+npu/npu/u_core/activation_b_reg_r2_0_31_6_7,
+npu/npu/u_core/activation_b_reg_r2_0_31_6_7__0,
+npu/npu/u_core/activation_b_reg_r3_0_31_6_7,
+npu/npu/u_core/activation_b_reg_r3_0_31_6_7__0,
+npu/npu/u_core/activation_b_reg_r4_0_31_6_7,
+npu/npu/u_core/activation_b_reg_r4_0_31_6_7__0,
+npu/npu/u_core/activation_b_reg_r5_0_31_6_7,
+npu/npu/u_core/activation_b_reg_r5_0_31_6_7__0,
+npu/npu/u_core/activation_b_reg_r6_0_31_6_7
+npu/npu/u_core/activation_b_reg_r6_0_31_6_7__0
+Related violations: <none>
+
+

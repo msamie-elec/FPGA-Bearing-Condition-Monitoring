@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
+| Date         : Tue Dec  1 16:02:18 2026
+| Host         : [host redacted] running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file engineering_reports/utilization.rpt
+| Design       : bearing_top
+| Device       : xc7a35ticsg324-1L
+| Speed File   : -1L
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+|     Instance     |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+| bearing_top      |               (top) |       2635 |       2367 |     268 |    0 | 1604 |      0 |      8 |          8 |
+|   (bearing_top)  |               (top) |          2 |          2 |       0 |    0 |   29 |      0 |      0 |          0 |
+|   bridge         | bearing_uart_bridge |        339 |        339 |       0 |    0 |  285 |      0 |      0 |          0 |
+|   npu            |     bearing_axi_npu |       2156 |       1888 |     268 |    0 | 1187 |      0 |      8 |          8 |
+|     (npu)        |     bearing_axi_npu |       1107 |        975 |     132 |    0 |  660 |      0 |      0 |          0 |
+|     npu          |  npu_accelerator_ip |       1049 |        913 |     136 |    0 |  527 |      0 |      8 |          8 |
+|       u_core     |   npu_scalable_core |       1047 |        911 |     136 |    0 |  527 |      0 |      8 |          8 |
+|         (u_core) |   npu_scalable_core |       1008 |        872 |     136 |    0 |  527 |      0 |      0 |          8 |
+|   phy            |    bearing_uart_phy |        139 |        139 |       0 |    0 |  103 |      0 |      0 |          0 |
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

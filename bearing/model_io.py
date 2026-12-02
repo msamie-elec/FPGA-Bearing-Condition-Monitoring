@@ -19,17 +19,23 @@ def read_model(path):
     record=json.loads(Path(path).read_text(encoding="utf-8"))
     if record.get("format")!="fpga-bearing-int8-v1":
         raise ValueError("Unrecognised bearing-model format")
-    if record.get("input_size")!=8 or tuple(record.get("layer_sizes",[]))!=SIZES:
-        raise ValueError("This bearing application expects the 8→16→8→2 model")
-    if tuple(record.get("feature_names",[]))!=FEATURE_NAMES:
+    sizes=tuple(record.get("layer_sizes",[]))
+    ni=record.get("input_size")
+    if type(ni)!=int or not 1<=ni<=32 or not 1<=len(sizes)<=4 or sizes[-1]!=2 or any(type(n)!=int or not 1<=n<=32 for n in sizes):
+        raise ValueError("Invalid bearing topology")
+    from .advanced_features import NAMES
+    names=record.get("feature_names",[])
+    if len(names)!=ni or len(set(names))!=ni or not set(names)<=set(NAMES):
         raise ValueError("Feature order differs from trained model")
     shift=record.get("shift")
     if not isinstance(shift,int) or not 0<=shift<=15:
         raise ValueError("Invalid FPGA right shift")
-    widths=(8,16,8,2)
+    widths=(ni,*sizes)
     weights=record["weights"]
     biases=record["biases"]
-    for l in range(3):
+    if len(weights)!=len(sizes) or len(biases)!=len(sizes):
+        raise ValueError("Incorrect layer count")
+    for l in range(len(sizes)):
         if len(weights[l])!=widths[l+1] or len(biases[l])!=widths[l+1]:
             raise ValueError("Incorrect neuron count in model")
         for neuron in weights[l]:
@@ -41,7 +47,7 @@ def read_model(path):
             raise ValueError("Invalid signed INT32 bias")
     for key in ("feature_center","feature_scale"):
         values=np.asarray(record[key],dtype=float)
-        if values.shape!=(8,) or not np.all(np.isfinite(values)):
+        if values.shape!=(ni,) or not np.all(np.isfinite(values)):
             raise ValueError(f"Invalid {key}")
     if any(s<=0 for s in record["feature_scale"]):
         raise ValueError("Preprocessing scale must be positive")
@@ -50,8 +56,8 @@ def read_model(path):
 
 def measurement_to_int8(features,record):
     x=np.asarray(features,dtype=float)
-    if x.shape!=(8,) or not np.all(np.isfinite(x)):
-        raise ValueError("Eight finite measured feature values required")
+    if x.shape!=(len(record["feature_center"]),) or not np.all(np.isfinite(x)):
+        raise ValueError("Model-sized finite measured feature values required")
     return encode_features(x,np.asarray(record["feature_center"]),
                             np.asarray(record["feature_scale"])).tolist()
 
@@ -64,6 +70,8 @@ def reference_prediction(features,record):
 
 def load_fpga_model(board,record,progress=None):
     """Program weights/biases to the existing UART NPU. Wait for ACK per write."""
+    if tuple(record["layer_sizes"])!=SIZES:
+        raise ValueError("Legacy loader requires fixed topology")
     previous=8
     total=sum(w*p for p,w in zip((8,16,8),(16,8,2)))
     done=0

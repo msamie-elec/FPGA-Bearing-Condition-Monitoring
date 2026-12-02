@@ -1,0 +1,42 @@
+[
+  {
+    "test": "B",
+    "source": "EXP06_B_8-8-2_results(1).zip",
+    "topology": "8 \u2192 8 \u2192 2",
+    "comparisons": 4,
+    "matches": 4,
+    "cycles": 112,
+    "latency_ns": 1120.0,
+    "model_hash": "7d4062e020ac27e1c349f07fd4b59c5de5bcea077b9f32b9684edfc40619916c"
+  },
+  {
+    "test": "C",
+    "source": "EXP06_C_16-8-2_results.zip",
+    "topology": "16 \u2192 8 \u2192 2",
+    "comparisons": 4,
+    "matches": 4,
+    "cycles": 176,
+    "latency_ns": 1760.0,
+    "model_hash": "593630014d9678bf5901c3b36c5b7a99673f29cb36d65e22a0c4a5c74b1805e7"
+  },
+  {
+    "test": "D",
+    "source": "EXP06_D_24-16-8-2_results.zip",
+    "topology": "24 \u2192 16 \u2192 8 \u2192 2",
+    "comparisons": 4,
+    "matches": 4,
+    "cycles": 608,
+    "latency_ns": 6080.0,
+    "model_hash": "c67f2d53f65874cb59c55bffa9268c5b0c78e10e3ce3c1f71e4b39f142419be8"
+  },
+  {
+    "test": "E",
+    "source": "EXP06_E_8-4-2_results(1).zip",
+    "topology": "8 \u2192 4 \u2192 2",
+    "comparisons": 4,
+    "matches": 4,
+    "cycles": 68,
+    "latency_ns": 680.0,
+    "model_hash": "5e9ffdc3fb5c01dee29f0d47463e459d823e3de0ae351b1336065ceeb820e226"
+  }
+]

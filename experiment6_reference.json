@@ -1,0 +1,442 @@
+{
+  "scope": "Python reference and mock register programming only; no FPGA measurements",
+  "models": [
+    {
+      "path": "build/bearing/topology_search/bearing_model.json",
+      "topology": [
+        8,
+        4,
+        2
+      ],
+      "model_hash": "5e9ffdc3fb5c01dee29f0d47463e459d823e3de0ae351b1336065ceeb820e226",
+      "mock_weight_writes": 40,
+      "mock_bias_writes": 6,
+      "vectors": [
+        {
+          "first_feature": 0,
+          "int8": [
+            -39,
+            -38,
+            -56,
+            -11,
+            -128,
+            -128,
+            -128,
+            -30
+          ],
+          "python_scores": [
+            0,
+            1
+          ],
+          "python_class": 1
+        },
+        {
+          "first_feature": 0.25,
+          "int8": [
+            2,
+            -38,
+            -56,
+            -11,
+            -128,
+            -128,
+            -128,
+            -30
+          ],
+          "python_scores": [
+            0,
+            107
+          ],
+          "python_class": 1
+        },
+        {
+          "first_feature": 0.6,
+          "int8": [
+            60,
+            -38,
+            -56,
+            -11,
+            -128,
+            -128,
+            -128,
+            -30
+          ],
+          "python_scores": [
+            0,
+            127
+          ],
+          "python_class": 1
+        },
+        {
+          "first_feature": 0,
+          "int8": [
+            -39,
+            -38,
+            -56,
+            -11,
+            -128,
+            -128,
+            -128,
+            -30
+          ],
+          "python_scores": [
+            0,
+            1
+          ],
+          "python_class": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/fbcm4_historical/fbcm4_16/bearing_model.json",
+      "topology": [
+        16,
+        8,
+        2
+      ],
+      "model_hash": "593630014d9678bf5901c3b36c5b7a99673f29cb36d65e22a0c4a5c74b1805e7",
+      "mock_weight_writes": 144,
+      "mock_bias_writes": 10,
+      "vectors": [
+        {
+          "first_feature": 0,
+          "int8": [
+            -40,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30,
+            -1,
+            -128,
+            -52,
+            -9,
+            -41,
+            -70,
+            -14,
+            -58
+          ],
+          "python_scores": [
+            0,
+            -35
+          ],
+          "python_class": 0
+        },
+        {
+          "first_feature": 0.25,
+          "int8": [
+            2,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30,
+            -1,
+            -128,
+            -52,
+            -9,
+            -41,
+            -70,
+            -14,
+            -58
+          ],
+          "python_scores": [
+            0,
+            3
+          ],
+          "python_class": 1
+        },
+        {
+          "first_feature": 0.6,
+          "int8": [
+            61,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30,
+            -1,
+            -128,
+            -52,
+            -9,
+            -41,
+            -70,
+            -14,
+            -58
+          ],
+          "python_scores": [
+            0,
+            13
+          ],
+          "python_class": 1
+        },
+        {
+          "first_feature": 0,
+          "int8": [
+            -40,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30,
+            -1,
+            -128,
+            -52,
+            -9,
+            -41,
+            -70,
+            -14,
+            -58
+          ],
+          "python_scores": [
+            0,
+            -35
+          ],
+          "python_class": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/fbcm4_historical/fbcm4_24/bearing_model.json",
+      "topology": [
+        24,
+        16,
+        8,
+        2
+      ],
+      "model_hash": "c67f2d53f65874cb59c55bffa9268c5b0c78e10e3ce3c1f71e4b39f142419be8",
+      "mock_weight_writes": 528,
+      "mock_bias_writes": 26,
+      "vectors": [
+        {
+          "first_feature": 0,
+          "int8": [
+            -40,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30,
+            -1,
+            -128,
+            -52,
+            -9,
+            -41,
+            -70,
+            -14,
+            -58,
+            -21,
+            -29,
+            -74,
+            -128,
+            127,
+            -128,
+            -86,
+            -29
+          ],
+          "python_scores": [
+            0,
+            -5
+          ],
+          "python_class": 0
+        },
+        {
+          "first_feature": 0.25,
+          "int8": [
+            2,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30,
+            -1,
+            -128,
+            -52,
+            -9,
+            -41,
+            -70,
+            -14,
+            -58,
+            -21,
+            -29,
+            -74,
+            -128,
+            127,
+            -128,
+            -86,
+            -29
+          ],
+          "python_scores": [
+            0,
+            -4
+          ],
+          "python_class": 0
+        },
+        {
+          "first_feature": 0.6,
+          "int8": [
+            61,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30,
+            -1,
+            -128,
+            -52,
+            -9,
+            -41,
+            -70,
+            -14,
+            -58,
+            -21,
+            -29,
+            -74,
+            -128,
+            127,
+            -128,
+            -86,
+            -29
+          ],
+          "python_scores": [
+            0,
+            -2
+          ],
+          "python_class": 0
+        },
+        {
+          "first_feature": 0,
+          "int8": [
+            -40,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30,
+            -1,
+            -128,
+            -52,
+            -9,
+            -41,
+            -70,
+            -14,
+            -58,
+            -21,
+            -29,
+            -74,
+            -128,
+            127,
+            -128,
+            -86,
+            -29
+          ],
+          "python_scores": [
+            0,
+            -5
+          ],
+          "python_class": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/fbcm4_historical/fbcm4_8/bearing_model.json",
+      "topology": [
+        8,
+        8,
+        2
+      ],
+      "model_hash": "7d4062e020ac27e1c349f07fd4b59c5de5bcea077b9f32b9684edfc40619916c",
+      "mock_weight_writes": 80,
+      "mock_bias_writes": 10,
+      "vectors": [
+        {
+          "first_feature": 0,
+          "int8": [
+            -40,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30
+          ],
+          "python_scores": [
+            0,
+            -7
+          ],
+          "python_class": 0
+        },
+        {
+          "first_feature": 0.25,
+          "int8": [
+            2,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30
+          ],
+          "python_scores": [
+            0,
+            38
+          ],
+          "python_class": 1
+        },
+        {
+          "first_feature": 0.6,
+          "int8": [
+            61,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30
+          ],
+          "python_scores": [
+            0,
+            96
+          ],
+          "python_class": 1
+        },
+        {
+          "first_feature": 0,
+          "int8": [
+            -40,
+            -40,
+            -57,
+            -12,
+            -128,
+            -128,
+            -128,
+            -30
+          ],
+          "python_scores": [
+            0,
+            -7
+          ],
+          "python_class": 0
+        }
+      ]
+    }
+  ]
+}

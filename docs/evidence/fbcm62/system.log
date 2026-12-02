@@ -1,0 +1,17 @@
+SKIP Connect physical FPGA Python-only mode
+PASS Model 1: topology_search 
+PASS Model 2: fbcm4_8 
+PASS Model 3: fbcm4_16 
+PASS Model 4: fbcm4_24 
+PASS Model 5: topology_search 
+PASS Virtual healthy 
+PASS Virtual outer 
+PASS Virtual inner 
+PASS Virtual ball 
+PASS Virtual cage 
+SKIP Recorded class 0 No local MAT file supplied
+SKIP Recorded class 1 No local MAT file supplied
+PASS Run pause step reset 
+PASS GUI export ZIP 
+PASS Guide and performance navigation 
+{"PASS": 13, "FAIL": 0, "SKIP": 3} /tmp/f62system

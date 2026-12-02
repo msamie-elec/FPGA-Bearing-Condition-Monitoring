@@ -1,0 +1,6 @@
+PART: xc7a35ticsg324-1L
+BOARD_PART: 
+CFGBVS: VCCO
+CONFIG_VOLTAGE: 3.3
+Vivado: 2025.2.1
+Run: Out-of-date

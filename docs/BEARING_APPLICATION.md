@@ -33,7 +33,7 @@ The 4–12 kHz fraction is an **initial engineering hypothesis**, not a validate
 
 ## Data ingestion and reproducibility
 
-1. Download only the required Paderborn bearing recordings from the official provider and store them outside Git (e.g. `data/bearing/raw/`).
+1. Download only the required Paderborn bearing recordings from the official provider and store them outside Git (e.g. `data/`).
 2. Confirm the original MATLAB structure and sampling metadata using a real file; do not silently guess channel locations or units.
 3. Export paired synchronous vibration/current samples to a two-column CSV named with the original bearing code, e.g. `N15_M07_F10_K001_1.csv`, under `data/bearing/csv/`. A validated MATLAB reader can be added once the file format is inspected.
 4. Create a **verified label manifest** using the official bearing list and condition tables. `bearing/labels_template.csv` is only a *format example*, not a complete or authoritative class map.
@@ -89,7 +89,7 @@ The script `bearing/convert_mat.py` provides a conservative MATLAB v5 parser for
 
 ```powershell
 py -m pip install -r bearing/requirements.txt
-py -m bearing.convert_mat --input data/bearing/raw --labels bearing/labels.csv --output build/bearing/features.csv
+py -m bearing.convert_mat --input data/ --labels bearing/labels.csv --output build/bearing/features.csv
 py -m bearing.train_export --features build/bearing/features.csv --output build/bearing/trained
 py -m bearing.gui
 ```

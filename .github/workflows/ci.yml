@@ -1,0 +1,29 @@
+name: Bearing FPGA source regression
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+jobs:
+  python-rtl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+      - name: Install Python and Icarus toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog
+          python -m pip install -r bearing/requirements.txt
+          python -m pip install nicegui==3.19.0 pytest
+      - name: Check imported neural IP source integrity
+        run: python scripts/check_ip.py
+      - name: Run Python regression
+        run: python -m pytest -q
+      - name: Run portable RTL regression
+        run: bash scripts/test_reliability.sh
+      - name: Run Python-only GUI system smoke
+        run: python -m scripts.test_gui_system
