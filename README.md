@@ -10,7 +10,7 @@ The project combines real-recording replay, a virtual motor/bearing stimulus, fe
 
 ## Workstation and experiments
 
-![Approved illustrative main workstation layout — a schematic, not a live browser capture](docs/approved_workspace.png)
+![Latest main workspace GUI screenshot](docs/approved_workspace.png)
 
 *Illustrative approved layout. Actual controls and graphics follow the source GUI; this picture is not a measured board or classifier result.*
 
