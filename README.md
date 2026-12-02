@@ -2,7 +2,7 @@
 
 **Healthy-versus-damaged rolling bearing classification using measured vibration and motor-current signals, INT8 neural-network inference, and an Arty A7 FPGA deployment interface.**
 
-This is a standalone **industrial condition-monitoring application**, separate from the generic [FPGA Configurable Neural Accelerator](https://github.com/msamie-elec/FPGA-Configurable-Neural-Accelerator). This repository holds the signal-processing, model-training, evaluation and application GUI. It does not duplicate the accelerator's RTL/Vivado design.
+This is a standalone **experimental condition-monitoring application**, separate from the generic [FPGA Configurable Neural Accelerator](https://github.com/msamie-elec/FPGA-Configurable-Neural-Accelerator). This repository holds the signal-processing, model-training, evaluation and application GUI. It does not duplicate the accelerator's RTL/Vivado design.
 
 ## Status and accuracy claims
 
@@ -49,3 +49,12 @@ See [documentation](docs/BEARING_APPLICATION.md) for the validation and experime
 - **Companion accelerator repository:** RTL, eight parallel INT8 MAC lanes, BRAM/DSP implementation, fixed-point arithmetic, UART controller, Vivado builds, hardware cycle/throughput benchmarks.
 
 A bearing classifier can only be described as genuinely trained and validated after its original measurement files and test evidence are available.
+
+
+## Licensing and related FPGA project
+
+The project-owned software and documentation are available under the [MIT licence](LICENSE). The third-party [Paderborn University bearing recordings](https://mb.uni-paderborn.de/kat/forschung/bearing-datacenter/data-sets-and-download) are **not** covered by that licence: obtain them separately and follow their own terms (published as CC BY-NC 4.0). Other compatible datasets can be used subject to their own licences and input-format requirements.
+
+This application demonstrates a bearing-monitoring use case for a configurable neural-network FPGA accelerator. See also the related [FPGA Edge AI Inference Accelerator](https://github.com/msamie-elec/FPGA-Edge-AI-Inference-Accelerator). That separate repository has not been changed.
+
+For a downloaded GitHub ZIP, open a terminal in the extracted `FPGA-Bearing-Condition-Monitoring-main/` folder. Use repository-relative paths rather than paths from the developer's machine.
